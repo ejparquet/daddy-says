@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Daddy Says: The Molière Millionaire Mindset</title>
+  <meta name="description" content="Burnell K. Molière's leadership blueprint, written with his daughter Tori. Order the paperback or apply for a 1-on-1 strategy call." />
+  <meta name="theme-color" content="#0c0c0e" />
+  <meta property="og:title" content="My Daddy Says: The Molière Millionaire Mindset" />
+  <meta property="og:description" content="Character as currency. Integrity as power." />
+  <meta property="og:image" content="assets/og.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: { 950: '#0a0a0c', 900: '#0f0f12', 800: '#16161a', 700: '#1e1e24' },
+            gold: { 300: '#ecc87a', 400: '#dcae52', 500: '#c99a3e', 700: '#6e5424' },
+            bone: { 100: '#edeae3', 300: '#b9b5ab', 500: '#8f8b82' }
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Geist', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius: 6px;
+      --line: rgb(237 234 227 / 0.12);
+      --gold-glow: 201 154 62;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      background: #0a0a0c;
+      color: #edeae3;
+      font-family: Geist, system-ui, sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: rgb(201 154 62 / 0.35); color: #fff; }
+
+    /* grain: fixed + pointer-events none so it never repaints scrolling content */
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0.05;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    }
+
+    .font-display { letter-spacing: -0.03em; }
+    .wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 1.5rem; }
+    @media (min-width: 1024px) { .wrap { padding-inline: 2rem; } }
+    .section { padding-block: 6rem; }
+    @media (min-width: 1024px) { .section { padding-block: 9rem; } }
+
+    /* buttons: one radius, overlay fades in via opacity, press via transform */
+    .btn {
+      position: relative; isolation: isolate; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+      white-space: nowrap; padding: .85rem 1.4rem; border-radius: var(--radius);
+      font-weight: 500; font-size: .95rem; line-height: 1.2; text-decoration: none;
+      transition: transform .5s var(--ease-spring);
+    }
+    .btn::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0;
+      background: rgb(255 255 255 / .14); transition: opacity .3s var(--ease-spring);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:hover::before { opacity: 1; }
+    .btn:active { transform: translateY(0) scale(.98); }
+    .btn:focus-visible, a:focus-visible { outline: 2px solid #ecc87a; outline-offset: 3px; }
+    .btn-primary {
+      background: #dcae52; color: #17120a;
+      box-shadow: 0 1px 0 rgb(255 255 255 / .35) inset, 0 12px 30px -10px rgb(var(--gold-glow) / .55), 0 2px 6px rgb(var(--gold-glow) / .25);
+    }
+    .btn-primary::before { background: rgb(255 255 255 / .22); }
+    .btn-ghost { color: #edeae3; box-shadow: 0 0 0 1px rgb(237 234 227 / .28) inset; }
+    .btn-sm { padding: .6rem 1rem; font-size: .875rem; }
+
+    .link { color: #b9b5ab; text-decoration: none; transition: color .2s linear; }
+    .link:hover { color: #edeae3; }
+
+    /* hero load sequence: the single orchestrated moment */
+    @media (prefers-reduced-motion: no-preference) {
+      .rise { opacity: 0; transform: translateY(18px); animation: rise .9s var(--ease-spring) forwards; animation-delay: calc(var(--i, 0) * 110ms + 80ms); }
+      .book-in { opacity: 0; transform: translateY(26px) rotate(1.5deg); animation: book .5s ease-out .05s forwards, bookSettle 1.2s var(--ease-spring) .05s forwards; }
+    }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    @keyframes book { to { opacity: 1; } }
+    @keyframes bookSettle { to { transform: none; } }
+
+    .hero-glow {
+      background:
+        radial-gradient(60% 55% at 78% 45%, rgb(var(--gold-glow) / .20), transparent 70%),
+        radial-gradient(40% 40% at 10% 0%, rgb(201 154 62 / .08), transparent 70%),
+        radial-gradient(50% 50% at 50% 110%, rgb(201 154 62 / .06), transparent 70%);
+    }
+    .book-shadow {
+      box-shadow:
+        0 1px 0 rgb(255 255 255 / .12) inset,
+        0 40px 80px -24px rgb(var(--gold-glow) / .35),
+        0 18px 40px -12px rgb(0 0 0 / .8),
+        0 0 0 1px rgb(237 234 227 / .1);
+    }
+
+    .hairline-t { border-top: 1px solid var(--line); }
+    .rule-gold { height: 1px; background: linear-gradient(90deg, rgb(201 154 62 / .6), transparent); }
+
+    .surface {
+      background: linear-gradient(180deg, #16161a, #121215);
+      border-radius: var(--radius);
+      box-shadow: 0 0 0 1px rgb(237 234 227 / .08) inset, 0 24px 48px -28px rgb(0 0 0 / .9);
+    }
+    .surface-featured {
+      background:
+        radial-gradient(80% 60% at 0% 0%, rgb(var(--gold-glow) / .16), transparent 70%),
+        linear-gradient(180deg, #1b1a17, #131316);
+      border-radius: var(--radius);
+      box-shadow: 0 0 0 1px rgb(201 154 62 / .5) inset, 0 40px 70px -36px rgb(var(--gold-glow) / .45);
+    }
+
+    .portrait::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to top, rgb(10 10 12 / .75), transparent 45%);
+    }
+
+    .nav-blur { background: rgb(10 10 12 / .86); }
+    @supports (backdrop-filter: blur(10px)) {
+      .nav-blur { background: rgb(10 10 12 / .7); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-gold-400 focus:text-ink-950 focus:px-4 focus:py-2 rounded">Skip to content</a>
+
+  <!-- NAV -->
+  <header class="nav-blur sticky top-0 z-40 border-b" style="border-color: var(--line)">
+    <div class="wrap flex h-[68px] items-center justify-between gap-6">
+      <a href="#top" class="flex items-center gap-3 no-underline" aria-label="Burnell K. Molière, home">
+        <i class="ph ph-crown-simple text-gold-400 text-[22px]" aria-hidden="true"></i>
+        <span class="font-display text-[1.2rem] font-semibold leading-none text-bone-100 sm:text-[1.35rem]">Burnell K. Molière</span>
+      </a>
+      <nav class="hidden items-center gap-8 text-[.92rem] md:flex" aria-label="Primary">
+        <a class="link" href="#about-book">The book</a>
+        <a class="link" href="#foreword">Foreword</a>
+        <a class="link" href="#curriculum">Chapters</a>
+        <a class="link" href="#strategy-call">Mentorship</a>
+      </nav>
+      <a href="#strategy-call" class="btn btn-primary btn-sm shrink-0" aria-label="Apply for a strategy call">Apply<span class="hidden sm:inline">&nbsp;for a strategy call</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section id="top" class="hero-glow relative overflow-hidden">
+      <div class="wrap grid items-center gap-12 pb-20 pt-14 md:pb-24 lg:min-h-[calc(100dvh-68px)] lg:grid-cols-[1.15fr_.85fr] lg:gap-16 lg:pt-12">
+        <div>
+          <p class="rise text-[.95rem] text-gold-400" style="--i:0">By Tori Molière and Burnell K. Molière</p>
+          <h1 class="rise font-display mt-5 text-[clamp(3.25rem,7vw,6rem)] font-semibold leading-[.98] text-bone-100" style="--i:1">
+            My Daddy Says
+            <span class="mt-3 block text-[clamp(1.6rem,3.2vw,2.75rem)] font-medium italic leading-[1.1] text-gold-300 pb-1">The Molière Millionaire Mindset</span>
+          </h1>
+          <p class="rise mt-7 max-w-[34rem] text-[1.1rem] text-bone-300" style="--i:2">
+            Character as currency. Integrity as power. The living code of a strategist and mentor who survived, built, led and conquered.
+          </p>
+          <div class="rise mt-9 flex flex-wrap items-center gap-3" style="--i:3">
+            <a href="#pricing" class="btn btn-primary">Order paperback, $29.95</a>
+            <a href="#strategy-call" class="btn btn-ghost">Apply for a strategy call</a>
+          </div>
+        </div>
+
+        <div class="book-in relative mx-auto w-full max-w-[340px] lg:max-w-[390px] lg:justify-self-end">
+          <img
+            src="assets/cover.png" width="310" height="427" fetchpriority="high"
+            alt="Front cover of My Daddy Says: golden sunset over a tree-lined road with workers walking toward a glowing tree"
+            class="book-shadow block h-auto w-full rounded-[var(--radius)]"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUR RULES -->
+    <section id="about-book" class="section hairline-t">
+      <div class="wrap">
+        <h2 class="font-display max-w-[16ch] text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold leading-[1.02]">
+          Four rules the house ran on
+        </h2>
+        <ol class="mt-14 grid gap-x-16 md:grid-cols-2">
+          <li class="hairline-t py-8">
+            <p class="font-display text-[clamp(1.75rem,3vw,2.6rem)] font-medium leading-tight">Let your word be your bond</p>
+          </li>
+          <li class="hairline-t py-8">
+            <p class="font-display text-[clamp(1.75rem,3vw,2.6rem)] font-medium leading-tight">Do what you say you will do</p>
+          </li>
+          <li class="hairline-t py-8">
+            <p class="font-display text-[clamp(1.75rem,3vw,2.6rem)] font-medium leading-tight">Inspect what you expect</p>
+          </li>
+          <li class="hairline-t py-8">
+            <p class="font-display text-[clamp(1.75rem,3vw,2.6rem)] font-medium leading-tight">It is what you leave <em class="text-gold-300">in</em> them</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FOREWORD -->
+    <section id="foreword" class="section relative overflow-hidden" style="background: radial-gradient(70% 50% at 50% 0%, rgb(201 154 62 / .09), transparent 70%), #0f0f12;">
+      <div class="wrap">
+        <blockquote class="mx-auto max-w-[62rem] text-center">
+          <p class="font-display mx-auto max-w-[20ch] text-[clamp(2.4rem,5.4vw,4.5rem)] font-medium leading-[1.05]" style="text-wrap:balance">
+            “To the world, he is The King Maker. But to me, he is my daddy.”
+          </p>
+          <footer class="mx-auto mt-8 max-w-[46ch] text-[.95rem] text-bone-300">
+            From the foreword, written and narrated by his eldest daughter. The audio comes with every book order.
+          </footer>
+        </blockquote>
+
+        <div class="mx-auto mt-20 max-w-[60rem]">
+          <div class="hairline-t grid gap-3 py-9 md:grid-cols-[14rem_1fr] md:gap-12">
+            <h3 class="font-display text-[1.75rem] font-semibold leading-tight text-gold-300">The powerhouse</h3>
+            <p class="max-w-[60ch] text-bone-300">Burnell K. Molière built a reputation as an unstoppable businessman and titan mentor. His household ran on non-negotiable principles, and character was the currency.</p>
+          </div>
+          <div class="hairline-t grid gap-3 py-9 md:grid-cols-[14rem_1fr] md:gap-12">
+            <h3 class="font-display text-[1.75rem] font-semibold leading-tight text-gold-300">Forged in fire</h3>
+            <p class="max-w-[60ch] text-bone-300">A severe medical emergency left the giant in a hospital bed, unable to speak. The lessons he had poured into his children spoke back and carried him through.</p>
+          </div>
+          <div class="hairline-t grid gap-3 py-9 md:grid-cols-[14rem_1fr] md:gap-12" style="border-bottom:1px solid var(--line)">
+            <h3 class="font-display text-[1.75rem] font-semibold leading-tight text-gold-300">The blueprint</h3>
+            <p class="max-w-[60ch] text-bone-300">“It is not simply what you leave for your children. It is what you leave in them.” This manuscript is the living code for building a legacy strong enough for any storm.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTERS -->
+    <section id="curriculum" class="section">
+      <div class="wrap grid gap-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
+        <div>
+          <p class="text-[.95rem] text-gold-400">Inside the manuscript</p>
+          <h2 class="font-display mt-3 max-w-[14ch] text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold leading-[1.02]">
+            Four chapters, one code
+          </h2>
+          <ol class="mt-12">
+            <li class="hairline-t grid grid-cols-[3rem_1fr] gap-2 py-6">
+              <span class="font-display pt-1 text-2xl text-gold-400" aria-hidden="true">1</span>
+              <div>
+                <h3 class="font-display text-[1.6rem] font-semibold leading-tight">Character is currency</h3>
+                <p class="mt-1 text-[.95rem] text-bone-500">Why integrity compounds faster than capital</p>
+              </div>
+            </li>
+            <li class="hairline-t grid grid-cols-[3rem_1fr] gap-2 py-6">
+              <span class="font-display pt-1 text-2xl text-gold-400" aria-hidden="true">2</span>
+              <div>
+                <h3 class="font-display text-[1.6rem] font-semibold leading-tight">The King Maker's blueprint</h3>
+                <p class="mt-1 text-[.95rem] text-bone-500">Elevating others while solidifying your throne</p>
+              </div>
+            </li>
+            <li class="hairline-t grid grid-cols-[3rem_1fr] gap-2 py-6">
+              <span class="font-display pt-1 text-2xl text-gold-400" aria-hidden="true">3</span>
+              <div>
+                <h3 class="font-display text-[1.6rem] font-semibold leading-tight">Forged in fire</h3>
+                <p class="mt-1 text-[.95rem] text-bone-500">Keeping your mindset when life knocks you flat</p>
+              </div>
+            </li>
+            <li class="hairline-t grid grid-cols-[3rem_1fr] gap-2 py-6">
+              <span class="font-display pt-1 text-2xl text-gold-400" aria-hidden="true">4</span>
+              <div>
+                <h3 class="font-display text-[1.6rem] font-semibold leading-tight">What you leave in them</h3>
+                <p class="mt-1 text-[.95rem] text-bone-500">The ultimate wealth architecture</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <article class="surface self-start p-8 md:p-12 lg:sticky lg:top-28" aria-labelledby="excerpt-title">
+          <p class="text-[.95rem] text-gold-400">From chapter 1</p>
+          <h3 id="excerpt-title" class="font-display mt-2 text-[2.25rem] font-semibold leading-tight">Character is currency</h3>
+          <p class="font-display mt-8 border-l-2 border-gold-500 pl-5 text-[1.55rem] font-medium italic leading-snug text-bone-100">
+            “Growing up in my daddy's house meant learning very early that character is currency.”
+          </p>
+          <p class="mt-8 max-w-[60ch] text-bone-300">
+            In a world that praises shortcuts and quick wins, Burnell K. Molière built an empire on non-negotiables: let your word be your bond, do what you say you will do, and inspect what you expect. Learn how integrity attracts elite, high-value partnerships.
+          </p>
+          <ul class="mt-8 space-y-3 text-[.97rem]">
+            <li class="flex gap-3"><i class="ph ph-check text-gold-400 mt-[5px]" aria-hidden="true"></i>The 3 non-negotiable rules of credibility</li>
+            <li class="flex gap-3"><i class="ph ph-check text-gold-400 mt-[5px]" aria-hidden="true"></i>Why inspection trumps expectation</li>
+            <li class="flex gap-3"><i class="ph ph-check text-gold-400 mt-[5px]" aria-hidden="true"></i>Building a brand that endures any crisis</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- AUTHORS -->
+    <section class="section hairline-t" style="background:#0f0f12">
+      <div class="wrap grid items-center gap-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+        <figure class="mx-auto w-full max-w-[420px] lg:max-w-none">
+          <div class="portrait relative overflow-hidden rounded-[var(--radius)]" style="box-shadow: 0 40px 70px -34px rgb(201 154 62 / .35), 0 0 0 1px rgb(237 234 227 / .1);">
+            <img src="assets/burnell.jpg" width="482" height="640" loading="lazy"
+                 alt="Burnell K. Molière in a gray suit and patterned tie, standing in front of a wood-paneled door"
+                 class="block aspect-[4/5] h-auto w-full object-cover object-top" />
+            <figcaption class="absolute inset-x-0 bottom-0 z-10 p-6">
+              <p class="font-display text-[1.6rem] font-semibold leading-none">Burnell K. Molière</p>
+              <p class="mt-1 text-[.9rem] text-gold-300">The King Maker</p>
+            </figcaption>
+          </div>
+        </figure>
+
+        <div>
+          <h2 class="font-display max-w-[16ch] text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold leading-[1.02]">
+            A family legacy, written down
+          </h2>
+          <p class="mt-7 max-w-[58ch] text-bone-300">
+            Burnell K. Molière spent decades mastering high-stakes business strategy, community stewardship and leadership. With his daughter Tori Molière, one of the sharpest business minds of her generation, he has distilled a lifetime of wisdom into one playbook.
+          </p>
+          <blockquote class="font-display mt-9 max-w-[40ch] border-l-2 border-gold-500 pl-6 text-[1.5rem] font-medium italic leading-snug">
+            “What you hold in your hands is not simply business advice. It is the living, breathing code of a man who survived, built, led, served and conquered.”
+          </blockquote>
+          <p class="mt-10 flex items-baseline gap-4">
+            <span class="font-display text-[3rem] font-semibold leading-none text-gold-300">30+ years</span>
+            <span class="text-[.95rem] text-bone-300">of executive mentorship and strategy</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section">
+      <div class="wrap">
+        <h2 class="font-display max-w-[18ch] text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold leading-[1.02]">
+          Claim your copy
+        </h2>
+        <p class="mt-5 max-w-[52ch] text-bone-300">Every physical order includes immediate access to the audio foreword.</p>
+
+        <div class="mt-14 grid gap-6 lg:grid-cols-[1.15fr_.85fr] lg:items-stretch">
+          <article class="surface-featured flex flex-col p-8 md:p-12">
+            <div class="flex items-start justify-between gap-6">
+              <div>
+                <h3 class="font-display text-[2.1rem] font-semibold leading-tight">Soft paperback</h3>
+                <p class="mt-1 text-[.95rem] text-bone-300">First edition, gold foil cover</p>
+              </div>
+              <p class="rounded-[var(--radius)] bg-gold-400 px-3 py-1 text-[.8rem] font-semibold text-ink-950">Most popular</p>
+            </div>
+            <p class="font-display mt-8 text-[4rem] font-semibold leading-none text-gold-300">$29.95</p>
+            <p class="mt-1 text-[.95rem] text-bone-300">Free shipping included</p>
+            <ul class="mt-8 space-y-3 text-[.97rem]">
+              <li class="flex gap-3"><i class="ph ph-check text-gold-400 mt-[5px]" aria-hidden="true"></i>Premium matte finish with gold foil detailing</li>
+              <li class="flex gap-3"><i class="ph ph-check text-gold-400 mt-[5px]" aria-hidden="true"></i>Audio foreword stream, available immediately</li>
+            </ul>
+            <!-- TODO: point to the real checkout URL -->
+            <a href="#" class="btn btn-primary mt-10 self-start">Order paperback</a>
+          </article>
+
+          <article class="surface flex flex-col p-8 md:p-10">
+            <h3 class="font-display text-[2.1rem] font-semibold leading-tight">VIP legacy bundle</h3>
+            <p class="mt-1 text-[.95rem] text-bone-300">Book plus a fast-tracked 1-on-1 call</p>
+            <p class="font-display mt-8 text-[3.25rem] font-semibold leading-none">$97</p>
+            <p class="mt-1 text-[.95rem] text-bone-300">One-time payment</p>
+            <ul class="mt-8 space-y-3 text-[.97rem]">
+              <li class="flex gap-3"><i class="ph ph-check text-gold-400 mt-[5px]" aria-hidden="true"></i>Soft paperback book</li>
+              <li class="flex gap-3"><i class="ph ph-check text-gold-400 mt-[5px]" aria-hidden="true"></i>Priority review of your strategy call application</li>
+              <li class="flex gap-3"><i class="ph ph-check text-gold-400 mt-[5px]" aria-hidden="true"></i>Direct advisory access and coaching qualification</li>
+            </ul>
+            <a href="#strategy-call" class="btn btn-ghost mt-10 self-start">Apply for a strategy call</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRATEGY CALL -->
+    <section id="strategy-call" class="section hairline-t" style="background: radial-gradient(60% 70% at 50% 100%, rgb(201 154 62 / .12), transparent 70%), #0f0f12;">
+      <div class="wrap">
+        <h2 class="font-display max-w-[20ch] text-[clamp(2.25rem,4.6vw,3.75rem)] font-semibold leading-[1.02]">
+          Build a legacy that holds
+        </h2>
+        <p class="mt-5 max-w-[56ch] text-bone-300">
+          Burnell K. Molière and his team take a limited number of business owners and leaders for private 1-on-1 strategy sessions.
+        </p>
+
+        <ol class="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+          <li>
+            <div class="rule-gold"></div>
+            <p class="font-display mt-5 text-[1.9rem] font-semibold leading-tight"><span class="text-gold-400">1.</span> Qualify</p>
+            <p class="mt-2 max-w-[34ch] text-bone-300">Complete a short application with your current revenue and your biggest bottleneck.</p>
+          </li>
+          <li>
+            <div class="rule-gold"></div>
+            <p class="font-display mt-5 text-[1.9rem] font-semibold leading-tight"><span class="text-gold-400">2.</span> Pick a time</p>
+            <p class="mt-2 max-w-[34ch] text-bone-300">Choose an open date from our advisory team's calendar.</p>
+          </li>
+          <li>
+            <div class="rule-gold"></div>
+            <p class="font-display mt-5 text-[1.9rem] font-semibold leading-tight"><span class="text-gold-400">3.</span> Execute</p>
+            <p class="mt-2 max-w-[34ch] text-bone-300">Get personal guidance on scaling, protecting capital and leading with character.</p>
+          </li>
+        </ol>
+
+        <div class="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <!-- TODO: point to the real application form -->
+          <a href="#" class="btn btn-primary">Apply for a strategy call</a>
+          <p class="text-[.92rem] text-bone-500">Capacity is limited. Applications are reviewed in order of submission.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hairline-t">
+    <div class="wrap flex flex-col gap-6 py-12 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="flex items-center gap-3 font-display text-[1.35rem] font-semibold">
+          <i class="ph ph-crown-simple text-gold-400" aria-hidden="true"></i>The Molière Millionaire Mindset
+        </p>
+        <p class="mt-3 text-[.9rem] text-bone-500">© 2026 Burnell K. Molière and Tori Molière. All rights reserved.</p>
+      </div>
+      <p class="font-display max-w-[30ch] text-[1.2rem] italic leading-snug text-bone-300 md:text-right">
+        “It is not simply what you leave for your children. It is what you leave in them.”
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
